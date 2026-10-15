@@ -37,6 +37,12 @@ This workshop reflects our “**apps need agents and agents need apps**” appro
 
 > See `/labs` for step-by-step labs, `/docs` for slides and facilitator notes, and `/solutions` for sample Dataverse solutions.
 
+### Draft app templates
+
+- [Event360 CAB demo candidate](Inteligent%20Apps%20Templates/Event360/README.md):
+  unmanaged solution and two minimal-data companions; Power Pages owner approval
+  and full destination acceptance remain pending.
+
 ## Contributing
 
 We welcome contributions and suggestions! Most contributions require you to agree to a [Contributor License Agreement (CLA)](https://cla.opensource.microsoft.com).
