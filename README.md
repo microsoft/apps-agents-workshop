@@ -37,6 +37,12 @@ This workshop reflects our “**apps need agents and agents need apps**” appro
 
 > See `/labs` for step-by-step labs, `/docs` for slides and facilitator notes, and `/solutions` for sample Dataverse solutions.
 
+### App templates
+
+- [Event360 reference apps](Inteligent%20Apps%20Templates/Event360/README.md):
+  an event-operations solution with Canvas, model-driven and Power Pages apps on
+  a shared Dataverse backend, plus AI rebuild prompts and build reports.
+
 ## Contributing
 
 We welcome contributions and suggestions! Most contributions require you to agree to a [Contributor License Agreement (CLA)](https://cla.opensource.microsoft.com).

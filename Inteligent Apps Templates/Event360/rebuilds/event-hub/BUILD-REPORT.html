@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Event Hub Test - Build Report</title>
+<style>
+:root{font-family:ui-sans-serif,system-ui,sans-serif;color:#20233b;background:#f3f5fa;line-height:1.6}*{box-sizing:border-box}body{max-width:1120px;margin:0 auto;padding:52px 30px}header{border-top:6px solid #4338ca;padding-top:28px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#4338ca;text-transform:uppercase}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1.1;margin:14px 0}h2{font-size:23px;letter-spacing:-.025em}h3{font-size:16px}p{color:#515a73}header p{max-width:760px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}.card,section{background:white;border:1px solid #dfe3ef;border-radius:16px;padding:24px}.card{padding:21px}.card span{font-size:10px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:#626b82}.card strong{display:block;font-size:23px;line-height:1.3;margin:12px 0;color:#29245e}.card small{display:block;font-size:12px;color:#626b82}section{margin:18px 0}section h2{margin-top:0}.tag{display:inline-block;background:#eeedf9;color:#3730a3;border-radius:5px;font-size:11px;font-weight:700;padding:4px 9px}.note{border-left:4px solid #a16a17;background:#fff5e3;padding:16px 20px;border-radius:8px;color:#674511}.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}ul{padding-left:20px;color:#515a73}li{margin:9px 0}dl{display:grid;grid-template-columns:130px 1fr;gap:8px;font-size:13px}dt{font-weight:700}dd{margin:0;color:#515a73}details{margin-top:28px;border-top:1px solid #dfe3ef;padding-top:20px}summary{cursor:pointer;font-weight:700;color:#3730a3;min-height:44px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;background:white;border:1px solid #dfe3ef;padding:22px;border-radius:10px}footer{font-size:12px;color:#626b82;margin-top:24px}code{overflow-wrap:anywhere}
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}body{padding:24px 18px}.card strong{font-size:21px}dl{grid-template-columns:1fr}}
+@media print{body{padding:0;max-width:none;font-size:10pt;background:white}section,.card{break-inside:avoid;padding:16px}header{padding-top:16px}.cards{gap:10px;margin:20px 0}details{display:none}h1{font-size:32pt}.card strong{font-size:16pt}p,li{color:#333}a{color:inherit}}
+</style></head><body>
+<header><span class="eyebrow">EVENT360 / ATTENDEE EXPERIENCE</span><h1>A fresh hub.<br>A separate test site.</h1><p>The local brief was reviewed and implemented as a new attendee-facing Power Pages frontend. The original site and business records were preserved. Runtime readiness is deliberately distinct from source delivery.</p></header>
+<div class="cards">
+<div class="card"><span>AI credits</span><strong>183.85 AIC</strong><small>User-reported /usage session total; not a measured build-only difference.</small></div>
+<div class="card"><span>Elapsed build window</span><strong>19 minutes</strong><small>Includes discovery, approval waits, retries and report preparation.</small></div>
+<div class="card"><span>Actual model</span><strong>GPT-6.1 Sol</strong><small>gpt-6.1-sol; no subagents or image model used.</small></div>
+<div class="card"><span>Delivered state</span><strong>Active / private</strong><small>Private host activated after approval; management API verified private visibility. Backend readiness remains a prerequisite.</small></div>
+</div>
+<section><span class="tag">01 / COST &amp; EFFORT</span><h2>Measured time. Uninvented cost.</h2><dl><dt>Started</dt><dd>Nov 9, 2026, 3:05:56 PM PST</dd><dt>Report recorded</dt><dd>Nov 9, 2026, 3:24:53 PM PST</dd><dt>Usage source</dt><dd>User-reported Copilot CLI /usage reading: 183.85 AIC, supplied Nov 9, 2026, at 3:54 PM PST. No comparable opening reading was available.</dd><dt>Usage window</dt><dd>Broader session total reported after private-host activation, which may include earlier activity, report preparation and activation work; not a measured build-only difference. This reading replaces the earlier total and is included once without inferred conversions.</dd></dl><p>Main effort: discovering the existing catalog and registration contract, frontend authoring, local checks and upload. Elapsed time includes setup and user/tool waits; these were not separately measured.</p></section>
+<section><span class="tag">02 / DELIVERY &amp; DECISIONS</span><h2>Frontend delivered. Runtime acceptance kept honest.</h2><p>A separately identified Event360 Event Hub Test code site was uploaded into the approved environment. After subsequent user approval, its separate host was activated for private preview. The management API verified private visibility on Nov 9, 2026, at 3:51 PM PST. The existing Event Hub was not edited. The original build window predates this later activation; the updated 183.85 AIC session total was supplied afterward.</p>
+<div class="split"><div><h3>Built and saved</h3><ul><li>React/TypeScript frontend with all seven requested route shapes, /events redirect, indigo branding, responsive navigation and light/dark themes.</li><li>Live catalog queries, search/filters, full event/session identities and speaker/schedule details. Current room is resolved from the Session Room lookup; legacy room text is labeled, not treated as authoritative.</li><li>Event-scoped 1-8-session drafts, existing enrollment separation, overlap warnings, separate consent controls, CSRF-handled submission and independent readback handlers.</li><li>Per-session mixed-result display, pending-request reconciliation before retry, schedule refresh and event-specific pass handling with a local QR renderer, backup pass code, expiry checks and print styles.</li><li>Pass tokens stay in memory and rendered pass content; they are not logged, used in URLs or saved in browser storage. Only draft/pending session identities and theme are stored.</li></ul></div>
+<div><h3>Boundaries and remaining gaps</h3><ul><li>The existing registration endpoint belongs to the original website. The new site still requires its approved endpoint binding, identity configuration and catalog/table access. None were copied or broadened.</li><li>Verified Terms and Privacy destinations were not discovered. Runtime configuration defaults to registration disabled and no policy URLs. Submission remains blocked until prerequisites are supplied.</li><li>The captured endpoint uses direct writes: no atomicity, race-safe capacity, operation receipt or cross-tab guarantee is claimed. No guard was disabled.</li><li>The existing service caps registration GET at 20 events. The UI discloses that limit.</li><li>No test/business records, replacement backend, manual auth-setting changes, commits or pushes were performed. Host activation was separately approved; public visibility was not enabled.</li></ul></div></div>
+<div class="note"><strong>Acceptance gaps:</strong> TypeScript, production build and focused pure-logic checks are source/local evidence only. Rendered visuals, browser accessibility scans, direct-link refresh, sign-in/return navigation, print output, live catalog responses, live registration submissions, and cross-app Crew check-in were not tested. No browser, preview or transaction was used.</div>
+<p>Implementation source and raw discovery/deployment evidence remain local,
+outside this prompt/report packet. The supplied <code>PROMPT.md</code> is unchanged.</p></section>
+<section><span class="tag">03 / FUTURE SAVINGS</span><h2>Make the next build easier, not broader.</h2><ul><li>Provide a pre-provisioned test site with approved identity/access, the existing endpoint binding and real policy destinations before authoring. This removes discovery and readiness waits without changing the backend.</li><li>Maintain a small, versioned schema/response contract that includes the authoritative room lookup and per-session outcomes. Keep frontend rules shared so review, schedule and pass cannot drift.</li><li>Capture comparable opening/closing AIC readings and agree on a single runtime acceptance window. Validate sign-in, mixed outcomes, mobile/desktop and print once the test site's prerequisites are complete.</li></ul></section>
+<details><summary>Build prompt - full unchanged local brief</summary><pre># Build Event Hub
+
+Build the attendee-facing Event360 Event Hub on a Power Pages site the user
+selects or provisions manually. This file is the complete starting brief.
+
+## Start here: user setup checklist
+
+First ask for the intended Power Pages site URL/website ID and environment
+URL/ID. If setup is incomplete, show this checklist and wait for the missing
+manual steps. Reuse supplied answers; do not infer targets from active profiles.
+
+- [ ] Choose the intended environment with the existing Event360 backend.
+  Provision a site manually, or explicitly select an existing site to edit.
+  Provide its site URL and website/environment identities where not discoverable.
+- [ ] Confirm that the site already has the intended identity provider,
+  authenticated/anonymous access and table permissions configured. Do not give
+  the agent credentials or broaden access just to get a build working.
+- [ ] Confirm existing event/session/room catalog access and the existing
+  `/_api/serverlogics/register-attendee` endpoint for caller registration,
+  enrollment and pass data. Do not create endpoints, tables or test records.
+- [ ] Have the Power Pages plugin and supported MCP/PAC authoring tools available
+  with normal site authoring/download access. Complete normal sign-in/consent
+  yourself. Supply existing configuration/bindings that cannot be discovered.
+
+Canvas data-source attachment and Canvas coauthoring do not apply to this site.
+Read this exact site&#39;s source/configuration before editing and verify real
+schema/relationships, endpoint contracts and bindings using supported read tools.
+Ask for missing manual prerequisites without opening a browser or changing auth.
+Never use example/historical tenant, website, environment, connection, event or
+record IDs as defaults. Resolve current identities from the selected target.
+
+## Target, tools and boundaries
+
+- Use the supplied existing site URL/website ID and environment URL/ID. Extract
+  identifiers from the supplied URL where possible; ask only for missing target
+  information. Do not infer targets from active profiles or create,
+  provision or activate another site.
+- Assume Dataverse tables/relationships/choices, identity configuration,
+  permissions and registration server logic already exist. Do not create/extend
+  the data model, server endpoints, flows, roles or identity providers. Missing
+  prerequisites are blockers; do not fabricate replacement booking services.
+- Use the relevant installed Power Pages skills and supported available MCP/PAC
+  tools. Canvas Authoring MCP is not the authoring interface for this site.
+  Read the exact site&#39;s current authoring/configuration baseline first.
+- Do not use Playwright, browser automation, computer use, screenshots or site
+  preview/playback. Do not launch, navigate or control a browser for setup,
+  sign-in, testing or report inspection. The user prepares the existing
+  authoring target; build through supported authoring tools only. Browser-based
+  visual/runtime acceptance is outside this build. If tooling needs a manual
+  setup action, state that concrete blocker rather than automating the browser.
+- Edit only the supplied site and follow the recipient&#39;s normal platform and
+  organization permissions. No owner questionnaire, emails or custom approval
+  workflow. Preserve destination auth/access settings and existing content;
+  resolve conflicting edits in this chat rather than overwriting them.
+- Build the frontend only. Do not create, seed, edit or delete test/business
+  records, including registrations, enrollments or users. Implement submission
+  handlers but do not execute them during this build. Existing catalogs and
+  caller projections may be read; transaction acceptance is out of scope.
+- Work in this folder with one authoring writer.
+  Keep applicable safety controls enabled. Do not copy original frontend source.
+  Use this brief, existing backend metadata/contracts and supported docs.
+
+## Experience
+
+Use indigo branding, spacious cards, responsive navigation and light/dark themes.
+This is an attendee website, not a venue console or a new registration service.
+Routes are `/`, `/event/:id`, `/sessions`, `/registration`, `/confirmation`,
+`/schedule` and `/pass`; `/events` redirects to Home. Preserve supported sign-in/
+profile paths and direct-link refresh. Navigation offers Events, Sessions,
+My Schedule and My Pass.
+
+Show real event/session catalog, search/filter, full identities, schedule, room,
+speaker and confirmed/waitlist/closed/unknown states. Resolve current room from
+the existing authoritative Session Room relationship; reconcile legacy display
+text in presentation without adding a field or changing records.
+Return from sign-in to the intended event/session. Do not widen anonymous access
+or create users/accounts to work around authentication failures.
+
+## App runtime contracts (implement, do not execute submissions during build)
+
+Registration is Sessions -&gt; Review &amp; consent -&gt; Submit. Select 1-8 sessions;
+retain exact event scope and drafts across Back/sign-in. Separate existing
+enrollments from additions. Warn about overlaps without inventing a prohibition.
+Require separate Terms and Privacy acknowledgments and accurate existing
+policy destinations; do not invent legal content.
+
+Verify/reuse `/_api/serverlogics/register-attendee`. GET projects the caller&#39;s
+registrations, optionally by eventId. POST takes eventId, sessionIds and consent;
+the server derives the caller. Use supported auth/anti-forgery handling, disable
+duplicate submission and inspect nested/per-session outcomes. If this endpoint
+is absent, stop that write slice and report the existing-backend prerequisite.
+Do not implement it as part of this frontend build.
+
+After submit, re-read registrations/enrollments. Show mixed confirmed/waitlisted/
+rejected additions honestly, preserving successful additions and explaining
+failures. Never claim atomicity, race-safe capacity or an operation receipt from
+this captured direct-write endpoint. Counters are not browser-owned writable
+fields. Adding/retrying a session must not create a second event admission.
+Reconcile ambiguous completion before retrying.
+
+My Schedule reconstructs actual caller enrollments and their event/time/room.
+My Pass selects the correct event and uses the returned opaque token for QR,
+backup code and print. Never generate a substitute token, log it, put it in a
+URL or persist it in browser storage. A waitlisted pass does not grant admission;
+staff check-in is authoritative. Missing pass and failed reads are different.
+
+## Delivery and measurement
+
+Build shell, real catalogs and complete registration-to-pass/readback handlers
+before polishing. Trace consent errors, single/multiple/additional sessions,
+same-session retry and partial outcomes through the source without submitting
+registrations. Implement independent readback for runtime use. Do not create
+fixtures or require live transactions to finish the build; mark them not tested.
+
+Design for phone/desktop, light/dark, direct links and supported populated/empty/
+loading/error states. Check responsive source for full identities, at least
+44 px phone actions, accessible labels/focus and root-owned scrolling. Trace
+schedule/pass refresh, expired/multiple-event cases and print styles in source.
+Use existing local build/check commands without browser interaction. Mark
+rendered visual, sign-in, navigation, print and runtime checks not tested;
+do not block build completion or claim acceptance from source/build checks.
+Cross-app pass-to-Crew arrival is separate integration acceptance, never assumed.
+
+No automatic upload, publication, activation, auth-setting changes, commits,
+pushes or generalized tooling. If blocked, report the concrete prerequisite
+rather than expanding scope. Report built/saved state, acceptance gaps and
+outstanding calls.
+
+## Report (complete instructions; no companion files required)
+
+Before building, record start time and any available opening AI-credit reading.
+At handoff, record end time, actual models and closing usage if exposed. Use
+supported session telemetry only if it explicitly reports AI credits (AIC).
+Copilot CLI&#39;s `/usage` displays session usage; it is not a shell command and may
+be accessible only to the user. If you cannot read AIC, finish with AIC marked
+&quot;Awaiting user-provided /usage reading&quot; and tell the user to run `/usage` and
+provide its AIC value after execution. Do not block or rebuild for metrics.
+When the user supplies a reading, update only the report.
+
+Use the difference between comparable opening/closing AIC readings when known.
+Include retries and subagents once, without double-counting child usage.
+Do not infer AIC from tokens, premium requests or pricing multipliers. Keep
+report preparation separate; if a reading includes it or earlier work, label
+the number as a broader session total, not build-only AIC. Unknown is not zero.
+
+Generate `BUILD-REPORT.html` alongside this `PROMPT.md`, even if blocked.
+Create a polished standalone page with inline CSS, responsive layout and print
+styles, aiming for a two-minute read. Four cards show AIC, elapsed build time,
+actual models and delivered state. Use just three main sections:
+1. Cost &amp; effort: usage source/window, start/end, main effort drivers and waits.
+   Include a small phase/time/AIC table only if already measured.
+2. Delivery &amp; decisions: what was built, saved/local/published state, key repairs
+   or decisions and remaining gaps. Distinguish source checks from untested runtime.
+3. Future savings: two or three practical improvements, not invented percentages.
+
+In collapsed &quot;Build prompt&quot; details, embed the full text of this `PROMPT.md`,
+HTML-escaped, so the report is readable without other files. This file is the
+prompt to report, not the user&#39;s chat/startup message. Do not include chat
+transcripts or follow-up prompts; summarize meaningful decisions instead.
+Preserve this prompt unchanged. No parent-directory files or shared templates
+are needed. The handoff pair is `PROMPT.md` and `BUILD-REPORT.html` in this folder.
+No dollars, conversions, hashes, release bookkeeping, required JSON or long
+ledgers. Keep sensitive targets, tokens, identities and raw evidence out of the
+report; raw evidence belongs in `.local`. Use static local checks only: no
+browser, Playwright, previews, app changes or test data for report generation.
+
+End your final handoff with this user-facing instruction:
+&quot;Run /usage in Copilot CLI to see session usage details. Share the reported AIC
+value here so I can add it to BUILD-REPORT.html.&quot;
+</pre></details>
+<footer>Source delivery is not runtime acceptance. No sensitive target identities, credentials, pass tokens or raw evidence are embedded in this report.</footer>
+</body></html>

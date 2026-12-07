@@ -1,0 +1,27 @@
+# Release only the reviewed index and each app's prompt/report pair.
+# All build workspaces, configuration, dependencies and original reports stay local.
+/*
+!/.gitignore
+!/README.md
+!/event-crew/
+!/venue-response/
+!/session-content-manager/
+!/command-center/
+!/event-hub/
+
+/event-crew/*
+/venue-response/*
+/session-content-manager/*
+/command-center/*
+/event-hub/*
+
+!/event-crew/PROMPT.md
+!/event-crew/BUILD-REPORT.html
+!/venue-response/PROMPT.md
+!/venue-response/BUILD-REPORT.html
+!/session-content-manager/PROMPT.md
+!/session-content-manager/BUILD-REPORT.html
+!/command-center/PROMPT.md
+!/command-center/BUILD-REPORT.html
+!/event-hub/PROMPT.md
+!/event-hub/BUILD-REPORT.html

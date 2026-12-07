@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Crew | Build report</title>
+<style>
+:root{color-scheme:light;--teal:#00696e;--ink:#162b2f;--muted:#52666a;--line:#dce7e7}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:48px 24px}header{border-top:6px solid var(--teal);padding-top:24px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:12px 0}h2{font-size:24px;margin:0 0 12px}
+p{margin:10px 0}.subtle{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}
+.card,section,details{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card{padding:20px}.label{font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.value{font-size:22px;font-weight:750;line-height:1.3;margin-top:12px}.small{font-size:13px;color:var(--muted)}
+section{margin:16px 0}strong{color:var(--teal)}details{margin-top:24px}summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;margin-top:24px}
+footer{font-size:13px;color:var(--muted);margin-top:24px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}main{padding:28px 16px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}}
+@media print{body{background:white}main{max-width:none;padding:0}.cards{grid-template-columns:repeat(2,1fr)}
+section,.card{break-inside:avoid}details{border:0;padding:0}summary{display:none}details:not([open])>pre{display:block}}
+</style></head><body><main>
+<header><div class="eyebrow">Event360 / delivery brief</div><h1>Event Crew build report</h1>
+<p class="subtle">Authoring-only build. No business transactions, browser acceptance, or publication.</p></header>
+<div class="cards">
+<div class="card"><div class="label">AI credits</div><div class="value">502.28 AIC</div><p class="small">User-reported session total; not build-only usage</p></div>
+<div class="card"><div class="label">Elapsed build window</div><div class="value">53.5 min</div><p class="small">Wall clock, including setup and waits</p></div>
+<div class="card"><div class="label">Actual models</div><div class="value">GPT-6.1 Sol</div><p class="small">Main assistant: gpt-6.1-sol. Subagent model IDs are not exposed in their returned results.</p></div>
+<div class="card"><div class="label">Delivered state</div><div class="value">Built; Save confirmed</div><p class="small">Not published</p></div>
+</div>
+<section><h2>1. Cost &amp; effort</h2>
+<p><strong>Window:</strong> 2026-11-09T13:41:32-08:00 to 2026-11-09T14:35:01-08:00.
+Start is the recorded request timestamp; end is report generation time.</p>
+<p><strong>Reported usage:</strong> 502.28 AIC from the user's Copilot CLI <code>/usage</code> reading,
+provided at 2026-11-09T14:36:48-08:00. This is a broader session total that may include setup, retries,
+subagents and report preparation, not build-only usage. No comparable opening reading is available,
+so build-only AIC cannot be calculated. Child usage is not added separately.</p>
+<p>Main effort drivers: session setup, backend and control discovery, planning,
+responsive screen implementation and local validation. Setup and agent waits
+are included in wall time, not separately measured.</p></section>
+<section><h2>2. Delivery &amp; decisions</h2>
+<p>Implemented six responsive screens: Home (Screen1), Attendees/report issue, Scan, Check-in confirmation, Check-in result and Issues. Real event-scoped Dataverse reads, automatic capped attendee search, exact pass validation, explicit check-in, frozen-argument retry, stable-ID reconciliation, authenticated native Issue creation and labeled readback receipts are implemented. The fresh coauthoring snapshot retains all authored structure and nondefault formulas; its only differences are omitted serializer defaults. Local delivery contains eight source YAML files; plans and raw evidence are retained separately. The user confirmed Studio Save succeeded at handoff; saved-version persistence was not independently inspected. Not published. Key repairs covered token boundaries, barcode output type adaptation, error visibility, choice filtering, Issue proof parity and rejection-response visibility. Bottom navigation is in scroll flow rather than sticky, as approved.</p>
+<p><strong>Source checks:</strong> Full eight-file compile passed without diagnostics. App Checker reported no issues. Accessibility reported zero errors and one readable-screen-name suggestion for required Screen1. All 36 scenarios passed symbolic formula tracing, not runtime execution. Source audit passed control uniqueness, root scrolling, phone/tablet/desktop navigation budgets, action wiring, unchanged retry arguments and Issue write/readback parity. The original prompt remains unchanged.</p>
+<p><strong>Not tested / remaining gaps:</strong> Rendered visuals, pointer interactions, playback, native scanning, photo capture/upload, live mutations and permissions were not tested. No business records were changed. The in-memory barcode JSON/table adapter compiles but needs device acceptance. Concrete action output types and terminal Result vocabulary were not independently exposed; unverified outcomes remain ambiguous and backend decision text is preserved. Dataverse aggregate/source-window limits and attendance filtering can limit completeness; clean compilation does not prove complete large-source results. The preserved Screen1 key retains an accessibility naming suggestion.</p>
+<p>The original prompt is unchanged. No reference-app implementation or external component source was reused.
+Existing attached native Dataverse sources and the existing action binding are the integration boundary.
+The discovered action exposes EventId as a string; the approved approach serializes the selected event GUID.
+No replacement backend, fixtures, emails, commits or publication were performed.</p>
+</section>
+<section><h2>3. Future savings</h2>
+<p><strong>Confirm the account and bindings first.</strong> Supply the intended signed-in account,
+saved coauthoring state and attached action/table prerequisites together.</p>
+<p><strong>Keep verified contracts reusable.</strong> Reuse discovered metadata and control definitions
+within this build, and compile shared formulas before screen work to catch systemic defects early.</p>
+<p><strong>Capture comparable AIC readings.</strong> Record a pre-build and post-build /usage reading,
+with report preparation outside that window. Keep mutation and device acceptance as a separate exercise.</p></section>
+<details><summary>Build prompt</summary><pre># Build Event Crew
+
+Build the Event360 Event Crew mobile Canvas app in a blank app the user selects
+or creates manually. This file is the complete starting brief.
+
+## Start here: user setup checklist
+
+First ask for the intended app&#x27;s full Studio edit URL and whether this checklist
+is complete. If not, show it and wait for the missing manual steps; do not
+assume an app, attached data sources or coauthoring already exists. Reuse answers
+already supplied instead of asking again.
+
+- [ ] Choose the intended Power Platform environment with the existing Event360
+  backend and permission to edit an app. Create and save a blank Canvas app there,
+  or identify the app you explicitly want this agent to build in.
+- [ ] In Studio, use Data &gt; Add data to attach these existing Dataverse tables
+  from that environment: `ev360_event`, `ev360_session`, `ev360_registration`,
+  `ev360_contact`, `ev360_enrollment`, `ev360_checkin`, `ev360_issue`,
+  `ev360_operation` and `systemuser` (Users). Do not create tables or records.
+- [ ] Make the existing `ev360_RecordCheckIn` action available through the
+  app&#x27;s supported Dataverse action binding. The agent will inspect its actual
+  signature; if unavailable, supply the existing binding, not a replacement API.
+- [ ] In Studio Settings &gt; Updates, enable Coauthoring. Save the app and leave
+  its Studio tab open for the entire build.
+- [ ] Provide the full Studio edit URL, not a player URL. Supply environment
+  URL/ID only if the agent cannot determine it from that target. Complete normal
+  sign-in/connection consent yourself; never share credentials or tokens.
+
+Check that the Canvas plugin and Authoring MCP are available. If absent, give
+the user the missing installation/configuration step; do not launch a browser.
+Once ready, connect to exactly the supplied app and immediately sync, then
+inspect attached source schemas and APIs before building. Logical table names
+above identify the backend contract, not fixed app IDs or formula aliases.
+Confirm actual primary keys/relationships and action parameter types; a matching
+display name alone is not proof of the correct source. Ask for missing
+attachments, then resync and recheck. Never use example/historical tenant, app,
+environment, connection, event or record IDs as defaults.
+
+## Target, tools and boundaries
+
+- Use the existing app&#x27;s supplied Studio URL/app ID and environment ID. Extract
+  IDs from the supplied URL; ask only for missing target information. Do not
+  infer a target from the active profile, create an app, import a solution or
+  overwrite the original Event Crew app.
+- Assume the Dataverse data model, relationships, choices, permissions and
+  backend APIs already exist. Discover their real metadata. Do not create,
+  recreate or extend schema, flows, APIs, roles, identity providers or fixtures.
+  Missing backend prerequisites are blockers, not requests to build replacements.
+- Use the installed Canvas skill and Canvas Authoring MCP: connect to the exact
+  supplied app&#x27;s existing coauthoring session and immediately sync into
+  `.local\canvas`, a source-only folder containing `.pa.yaml` files. Proceed only
+  after the user completes the setup checklist. Do not open/reopen Studio or
+  create a new app/session. If connection or an attached source is missing,
+  state the concrete blocker and request only the necessary manual action.
+- Do not use Playwright, browser automation, computer use, screenshots or app
+  preview/playback. Do not launch, navigate or control a browser for setup,
+  sign-in, testing or report inspection. Build through authoring tools only;
+  browser-based visual/runtime acceptance is outside this build.
+- Edit only the supplied app and follow the recipient&#x27;s normal platform and
+  organization permissions. No owner questionnaire, emails or custom approval
+  workflow. Preserve existing work; if another writer changes the app, resync
+  and resolve conflicting edits in this chat rather than overwriting them.
+- Build the app only. Do not create, seed, edit or delete test/business records,
+  including check-ins, incidents or attendee data. Implement mutation handlers
+  but do not execute them during this build. Existing data may be read for UI
+  checks; transaction acceptance is a separate, out-of-scope exercise.
+- Work in this folder. Keep applicable safety controls enabled. Do not read/copy
+  the reference app&#x27;s implementation. Use this brief, existing backend metadata
+  and supported tool documentation. Disclose additional source/component reuse.
+
+## Experience
+
+Use calm teal branding, white cards and pale neutral backgrounds. Design for
+360-390 px phones and desktop/tablet. Shared header/event context and bottom
+navigation offer Home, Attendees, Scan and Issues.
+
+Provide HomeScreen, CrewReadOnly, ScanScreen, CheckInConfirm, CheckInResult and
+IssuesReadOnly. CrewReadOnly includes attendee and report-issue modes; report
+issue need not be a separate screen.
+
+One selected Event GUID scopes all reads/actions. Show real event identity and
+registration/check-in/issue/session totals. Failed reads are not zeros. Changing
+event clears stale attendee, issue and scan selections.
+
+Attendee search starts automatically after two trimmed characters. Do not show
+the entire roster by default. Support Not checked in, Checked in and Waitlisted;
+cap suggestions at 25 and show the cap. Detail/enrollments use the selected
+registration GUID, never gallery focus.
+
+Use native barcode-reader table output with reachable manual entry. The existing
+pass format is 64 lowercase hexadecimal characters. Never log/export tokens.
+Scan/lookup does not write. Show attendee/event and masked token before explicit
+confirmation.
+
+## App runtime contracts (implement, do not execute during build)
+
+Reuse `ev360_event`, `ev360_session`, `ev360_registration`, `ev360_contact`,
+`ev360_enrollment`, `ev360_checkin`, `ev360_issue`, `ev360_operation` and
+`systemuser`, verifying actual source aliases and metadata.
+
+Use existing `Environment.ev360_RecordCheckIn` after verifying this contract:
+RequestKey String, EventId Guid, PassToken String, OccurredOn DateTime;
+ReceiptId Guid, CheckInId Guid, Result String, Detail String, Replayed Boolean.
+No caller-supplied actor or direct Check-In Patch fallback. Retry the same intent
+with the same key and occurrence time. Read back returned receipt/check-in
+identity before final success. Distinguish new arrival, already checked in,
+replay, expired/rejected pass and written-but-unverified outcomes.
+
+Issues retain full identity, filters, inline detail and actual photo if present.
+Report issue offers four visible priorities (Medium, High, Critical, Low),
+default High, trimmed required title &lt;=100 and description &lt;=4000, optional
+session and photo. Cancel/reset does not write. Use existing native Issue
+creation with authenticated reporter and genuine choice/image metadata.
+Current semantics are Open, with Decision required No for Low and Yes otherwise.
+Capture the returned Issue GUID and verify saved values/photo status. Do not
+invent an upload service; device capture/upload remains unverified until tested.
+
+## Delivery and measurement
+
+Build navigation, real reads and complete check-in/issue handlers before
+polishing. Trace new arrival, duplicate, same-key replay, rejection and issue
+creation through the formulas without executing mutations. Implement stable-ID
+readback and ambiguous-write reconciliation for runtime use. Do not create
+fixtures or require live transactions to finish the build; mark them not tested.
+
+Design every screen for phone and desktop/tablet widths and supported
+populated/empty/loading/error states. Check layout formulas and control bounds
+from source, keeping identities/actions reachable, actions at least 44 px high
+and root-owned scrolling. Compile incrementally; use MCP App Checker/
+accessibility checks without browser interaction. Mark rendered visual,
+pointer, device and runtime checks not tested; do not block build completion
+or claim visual acceptance from source/compile checks.
+
+Save the app; publishing, commits, pushes and generalized tooling are outside
+this build. If blocked, report the concrete prerequisite rather than expanding
+scope. Report built/saved state, limitations and outstanding calls.
+
+## Report (complete instructions; no companion files required)
+
+Before building, record start time and any available opening AI-credit reading.
+At handoff, record end time, actual models and closing usage if exposed. Use
+supported session telemetry only if it explicitly reports AI credits (AIC).
+Copilot CLI&#x27;s `/usage` displays session usage; it is not a shell command and may
+be accessible only to the user. If you cannot read AIC, finish with AIC marked
+&quot;Awaiting user-provided /usage reading&quot; and tell the user to run `/usage` and
+provide its AIC value after execution. Do not block or rebuild for metrics.
+When the user supplies a reading, update only the report.
+
+Use the difference between comparable opening/closing AIC readings when known.
+Include retries and subagents once, without double-counting child usage.
+Do not infer AIC from tokens, premium requests or pricing multipliers. Keep
+report preparation separate; if a reading includes it or earlier work, label
+the number as a broader session total, not build-only AIC. Unknown is not zero.
+
+Generate `BUILD-REPORT.html` alongside this `PROMPT.md`, even if blocked.
+Create a polished standalone page with inline CSS, responsive layout and print
+styles, aiming for a two-minute read. Four cards show AIC, elapsed build time,
+actual models and delivered state. Use just three main sections:
+1. Cost &amp; effort: usage source/window, start/end, main effort drivers and waits.
+   Include a small phase/time/AIC table only if already measured.
+2. Delivery &amp; decisions: what was built, saved/local/published state, key repairs
+   or decisions and remaining gaps. Distinguish source checks from untested runtime.
+3. Future savings: two or three practical improvements, not invented percentages.
+
+In collapsed &quot;Build prompt&quot; details, embed the full text of this `PROMPT.md`,
+HTML-escaped, so the report is readable without other files. This file is the
+prompt to report, not the user&#x27;s chat/startup message. Do not include chat
+transcripts or follow-up prompts; summarize meaningful decisions instead.
+Preserve this prompt unchanged. No parent-directory files or shared templates
+are needed. The handoff pair is `PROMPT.md` and `BUILD-REPORT.html` in this folder.
+No dollars, conversions, hashes, release bookkeeping, required JSON or long
+ledgers. Keep sensitive targets, tokens, identities and raw evidence out of the
+report; raw evidence belongs in `.local`. Use static local checks only: no
+browser, Playwright, previews, app changes or test data for report generation.
+
+End your final handoff with this user-facing instruction:
+&quot;Run /usage in Copilot CLI to see session usage details. Share the reported AIC
+value here so I can add it to BUILD-REPORT.html.&quot;
+</pre></details>
+<footer>Usage recorded: 502.28 AIC, user-reported session total. Build-only usage remains unknown.</footer>
+</main></body></html>
