@@ -1,67 +1,40 @@
-# Event360 CAB demo candidate
+# Event360 reference apps
 
-**Draft delivery checkpoint - October 15, 2026.** This is a small event-operations
-demo, not a completed workshop lab or a generally accepted installation package.
-Power Pages owner approval and full destination UI/persona testing are pending;
-another solution update is expected before final release.
+Event360 is a small event-operations example built on Power Platform. It shows
+several app types working against one shared Dataverse backend: Canvas apps for
+on-site staff, a model-driven command center and a Power Pages attendee site.
 
-| File | Purpose |
+| File or folder | Contents |
 |---|---|
-| `Event360CABDemo_1_0_0_3_unmanaged.zip` | Sanitized native unmanaged solution candidate: Command Center, three Canvas apps, Event Hub components, schema/APIs and runtime 0.1.0.15 |
-| `tools\New-Event360MinimalDemo.ps1` | Standalone Dataverse fixtures using an existing Azure CLI session |
-| `tools\New-Event360SharePointDemo.ps1` | Separate maker-owned SCM companion; offline manual export supported, live path untested |
-| [SETUP.md](SETUP.md) | Explicit-target setup boundaries and fixture workflow |
-| `release-manifest.json` | Candidate/script hashes, unchanged embedded-payload hashes and acceptance limits |
+| `Event360CABDemo_1_0_0_3_unmanaged.zip` | Unmanaged solution: Dataverse schema and APIs, Command Center, three Canvas apps (Event Crew, Venue Response, Session Content Manager) and Event Hub site components |
+| `tools\New-Event360MinimalDemo.ps1` | Optional script that loads a small set of sample Dataverse data |
+| `tools\New-Event360SharePointDemo.ps1` | Optional script that creates sample SharePoint content for Session Content Manager, or exports it for manual loading |
+| [SETUP.md](SETUP.md) | How to load the sample data |
+| [rebuilds](rebuilds/README.md) | Prompts and build reports for rebuilding each frontend with an AI agent against the same backend |
 
-The native source package from which this candidate was captured imported
-successfully into one personal development environment. Dataverse readback
-verified minimal fixtures, a subsequent incident and duplicate-free exact-request
-replay. The imported Venue player received a read-only smoke check only.
-**This sanitized repack is a different ZIP and has not itself been imported.**
-Packing and offline checks do not establish installation or live-app acceptance.
+## Import the solution
 
-## Before any import
+1. Import the ZIP into a development environment you own.
+2. Configure connections when prompted. The apps record the Dataverse and
+   SharePoint sources from the environment they were built in; point them at
+   your own environment and SharePoint site.
+3. Enable the plug-in step `Event360Core:ev360_operation:Create:40`. It imports
+   disabled, and operations submitted by the apps and the sample-data script
+   depend on it. Leave other steps unchanged.
+4. Configure environment-specific settings that are not included in the
+   package: Canvas app consent settings and the Power Pages site hostname.
+5. Optionally, load sample data with [SETUP.md](SETUP.md).
 
-Use an explicitly selected, isolated maker-owned environment. Confirm its
-environment/organization IDs and URL, component scope, current remote baseline
-and package hash with the component owner. Do not import over another person's
-work or use an active CLI profile as target selection.
+The sample data is synthetic. It doesn't create portal users, assign people,
+check in attendees or create Tasks or Decisions.
 
-The candidate omits destination-owned organization settings, Canvas
-consent-policy properties and the website hostname. Retain/compose destination
-configuration and review access/bindings before import; omissions are not
-requests to reset authentication, access or site settings. The native documents
-retain captured Dataverse and SharePoint connection references as authored
-provenance, not usable connections, access grants or target defaults. Explicit
-destination connection/list/site binding is still required.
+## Known limitations
 
-Do not assume import enables processing. Inspect the destination and, under
-separate approval, enable only the synchronous operation processor
-`Event360Core:ev360_operation:Create:40`. The 117 unused disabled CoreGuard
-registrations were removed from the cleaned capture; do not reactivate historical
-steps or weaken guards to make fixtures load. The scripts do not change step
-state, roles, bindings, app publication or site activation.
-
-## Demonstration scope
-
-After an approved import/configuration review, follow [SETUP.md](SETUP.md) from
-this folder. Dataverse and SharePoint are intentionally independent.
-
-The Dataverse companion proposes one event, two rooms, two sessions and two custom
-Event360 contacts, then uses governed APIs for two registrations/enrollments and
-one incident. It reads results and links back independently. It does not create
-portal users, assign people, reveal pass tokens, check in attendees, create Tasks
-or Decisions, or certify intended-persona access.
-
-The SharePoint companion consumes the successful Dataverse receipt. Makers must
-provide an already approved client app/access path or use offline manual export.
-It proposes isolated SCM lists/library and clearly labeled canned content, not
-real AI output. It does not rebind the captured app automatically.
-
-Command Center publication, responsive/full-state visual review, save actions,
-SharePoint end-to-end behavior, Power Pages approval/activation and additional
-environments remain unaccepted. A successful fixture receipt is not a statement
-that those surfaces are ready.
-
-This folder deliberately excludes internal runtime branches, tests, historical
-handoffs, raw exports, logs, credentials, local targets and private receipts.
+- This exact package hasn't been test-imported end to end. It was exported
+  from a working development environment where the solution was imported and
+  sample data and operations were verified.
+- Session Content Manager's two "open document library" buttons link to the
+  original SharePoint site. Update those links after import.
+- Command Center publication, full visual and persona testing across apps,
+  the live SharePoint sample-data path and Power Pages activation haven't been
+  verified.

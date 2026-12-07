@@ -37,11 +37,11 @@ This workshop reflects our “**apps need agents and agents need apps**” appro
 
 > See `/labs` for step-by-step labs, `/docs` for slides and facilitator notes, and `/solutions` for sample Dataverse solutions.
 
-### Draft app templates
+### App templates
 
-- [Event360 CAB demo candidate](Inteligent%20Apps%20Templates/Event360/README.md):
-  unmanaged solution and two minimal-data companions; Power Pages owner approval
-  and full destination acceptance remain pending.
+- [Event360 reference apps](Inteligent%20Apps%20Templates/Event360/README.md):
+  an event-operations solution with Canvas, model-driven and Power Pages apps on
+  a shared Dataverse backend, plus AI rebuild prompts and build reports.
 
 ## Contributing
 
