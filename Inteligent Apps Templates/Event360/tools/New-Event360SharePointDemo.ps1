@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+#Requires -Version 7.1
 <#
 .SYNOPSIS
 Standalone SCM companion. Plan and ExportManual are offline. Live path is UNTESTED.
@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)][string]$DataverseReceiptPath,
     [Parameter(Mandatory)][string]$SharePointSiteUrl,
     [Parameter(Mandatory)][string]$SharePointSiteId,
-    [ValidateSet('Plan', 'Preview', 'Apply', 'ExportManual')][string]$Mode = 'Plan',
+    [ValidateSet('Plan', 'Preview', 'Apply', 'ExportManual', IgnoreCase = $false)][string]$Mode = 'Plan',
     [string]$ReceiptPath,
     [string]$ApprovedBaselineSha256,
     [string]$OutputDirectory

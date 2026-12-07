@@ -1,6 +1,6 @@
 # Load Event360 sample data
 
-Two optional PowerShell 7 scripts load synthetic sample data after you import
+Two optional PowerShell 7.1+ scripts load synthetic sample data after you import
 the solution. They're independent of each other and of other repository files.
 
 - `tools\New-Event360MinimalDemo.ps1` loads Dataverse sample data using your

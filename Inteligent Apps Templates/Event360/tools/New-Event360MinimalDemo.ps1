@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+#Requires -Version 7.1
 <#
 .SYNOPSIS
 Creates one small synthetic Dataverse-only dataset. Plan is offline; Preview is read-only.
@@ -14,10 +14,10 @@ param(
     [Parameter(Mandatory)][Guid]$OrganizationId,
     [Parameter(Mandatory)][Guid]$TenantId,
     [Parameter(Mandatory)][string]$OrganizationUrl,
-    [Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9-]{3,31}$')][string]$SeedKey,
+    [Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9-]{3,31}$', Options = 'None')][string]$SeedKey,
     [Parameter(Mandatory)][DateTimeOffset]$StartUtc,
     [Parameter(Mandatory)][DateTimeOffset]$EndUtc,
-    [ValidateSet('Plan', 'Preview', 'Apply')][string]$Mode = 'Plan',
+    [ValidateSet('Plan', 'Preview', 'Apply', IgnoreCase = $false)][string]$Mode = 'Plan',
     [string]$ReceiptPath,
     [string]$ApprovedBaselineSha256,
     [string]$AzureCliPath
@@ -362,7 +362,7 @@ if ($AzureCliPath) {
     $script:azExecutable = (Get-Command $AzureCliPath -ErrorAction Stop).Source
 } else {
     $command = Get-Command az -ErrorAction SilentlyContinue
-    if ($command) { $script:azExecutable = $command.Name }
+    if ($command) { $script:azExecutable = $command.Source }
     elseif (Test-Path -LiteralPath 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd' -PathType Leaf) {
         $script:azExecutable = 'C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.cmd'
     } else { throw 'EVENT360_SEED_AZURE_CLI_NOT_FOUND: select -AzureCliPath for an existing installation.' }
